@@ -76,8 +76,7 @@ mjx-container[jax="CHTML"][display="true"] { margin: 0 !important; }
 .ltx_bibitem { margin: 0.3em 0 0.3em 2.2em; text-indent: -2.2em; text-align: left; }
 .ltx_note_content, .ltx_note_outer { font-size: 0.85em; }
 
-.ltx_page_logo { margin-top: 3em; text-align: center; font-size: 0.7rem; color: #555; }
-.ltx_page_logo a { color: #555; }
+.ltx_page_footer { display: none; }
 
 @media (max-width: 40em) {
   .ltx_page_main { font-size: 1.05rem; text-align: left; }
