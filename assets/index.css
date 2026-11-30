@@ -1,0 +1,41 @@
+/* Minimal newspaper index: black on white, serif, one rule under the masthead. */
+html { background: #fff; color: #000; }
+body {
+  max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem 5rem;
+  font: 1.1rem/1.5 Georgia, "Times New Roman", Times, serif;
+}
+a { color: inherit; }
+
+.masthead { text-align: center; border-bottom: 3px double #000; padding-bottom: 0.6rem; margin-bottom: 2rem; }
+.masthead h1 {
+  margin: 0; font-size: 3rem; font-weight: normal; line-height: 1.1;
+  font-variant-caps: small-caps; letter-spacing: 0.04em;
+}
+.dateline {
+  margin: 0.8rem 0 0; padding-top: 0.4rem; border-top: 1px solid #000;
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 1rem;
+  font-size: 0.8rem; font-variant-caps: all-small-caps; letter-spacing: 0.08em;
+}
+
+.kicker { margin: 0; font-size: 0.75rem; font-variant-caps: all-small-caps; letter-spacing: 0.1em; }
+article h2 { margin: 0.1rem 0 0.2rem; font-weight: bold; line-height: 1.2; }
+article h2 a { text-decoration: none; }
+article h2 a:hover { text-decoration: underline; }
+.byline { margin: 0 0 0.5rem; font-style: italic; font-size: 0.9rem; }
+article p { margin: 0 0 0.5rem; text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.more { font-size: 0.85rem; font-variant-caps: all-small-caps; letter-spacing: 0.08em; }
+
+.lead { padding-bottom: 1.2rem; margin-bottom: 1.5rem; border-bottom: 1px solid #000; }
+.lead h2 { font-size: 2.1rem; }
+.lead p { font-size: 1.15rem; }
+
+.rest { column-count: 2; column-gap: 2rem; column-rule: 1px solid #000; }
+.story { break-inside: avoid; padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid #000; }
+.story h2 { font-size: 1.3rem; }
+.story p { font-size: 1rem; }
+
+@media (max-width: 40rem) {
+  .masthead h1 { font-size: 2.1rem; }
+  .rest { column-count: 1; column-rule: none; }
+  .lead h2 { font-size: 1.7rem; }
+}
