@@ -1,0 +1,230 @@
+#!/usr/bin/env python3
+"""Build the blog.
+
+posts/*.tex  ->  _site/posts/<slug>/index.html  (HTML via LaTeXML)
+                 _site/posts/<slug>/<slug>.pdf   (PDF via latexmk)
+             ->  _site/index.html                (newspaper-style index)
+
+Post naming: posts/YYYY-MM-DD-some-slug.tex, or a folder
+posts/YYYY-MM-DD-some-slug/main.tex if the post has images / a .bib file.
+"""
+import html
+import re
+import shutil
+import subprocess
+import sys
+from datetime import date
+from pathlib import Path
+
+# ----- edit these -----------------------------------------------------------
+SITE_TITLE = "The Marginal Notes"
+TAGLINE = "Mathematics, set in type"
+# -----------------------------------------------------------------------------
+
+ROOT = Path(__file__).resolve().parent
+POSTS, ASSETS, OUT = ROOT / "posts", ROOT / "assets", ROOT / "_site"
+
+# Latin Modern (the Computer Modern look) is copied from the system so the
+# site is self-contained. Debian/Ubuntu: apt install fonts-lmodern
+FONT_DIR = Path("/usr/share/fonts/opentype/lmodern")
+FONTS = [
+    "lmroman10-regular.otf",
+    "lmroman10-italic.otf",
+    "lmroman10-bold.otf",
+    "lmroman10-bolditalic.otf",
+]
+
+MATHJAX_MML = "https://cdn.jsdelivr.net/npm/mathjax@3/es5/mml-chtml.js"
+MATHJAX_TEX = "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"
+
+NAME = re.compile(r"^(\d{4}-\d{2}-\d{2})-(.+)$")
+
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+
+def find_posts():
+    for p in sorted(POSTS.iterdir()):
+        if p.name.startswith((".", "_")):
+            continue
+        if p.is_file() and p.suffix == ".tex":
+            yield p.stem, p
+        elif p.is_dir() and (p / "main.tex").exists():
+            yield p.name, p / "main.tex"
+
+
+def flatten(fragment):
+    """HTML fragment -> plain text; inline math becomes $alttext$."""
+    fragment = re.sub(
+        r'<math\b[^>]*?\balttext="([^"]*)"[^>]*>.*?</math>',
+        lambda m: "$" + m.group(1) + "$",
+        fragment,
+        flags=re.S,
+    )
+    fragment = re.sub(r"<[^>]+>", " ", fragment)
+    return re.sub(r"\s+", " ", html.unescape(fragment)).strip()
+
+
+def clip(s, n=320):
+    if len(s) <= n:
+        return s
+    return s[:n].rsplit(" ", 1)[0].rstrip(",;:") + "\u2026"
+
+
+def run(cmd, cwd):
+    return subprocess.run(cmd, cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+
+
+def build_pdf(src):
+    """Compile in place (CI is ephemeral). Also produces the .bbl LaTeXML reads."""
+    r = run(["latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error", src.name], src.parent)
+    pdf = src.with_suffix(".pdf")
+    if r.returncode != 0 or not pdf.exists():
+        print(f"  ! PDF build failed for {src.name}\n" + r.stdout[-1500:])
+        return None
+    return pdf
+
+
+def build_html(src, dest):
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    r = run(["latexmlc", "--quiet", "--format=html5", f"--dest={dest}", src.name], src.parent)
+    if r.returncode != 0:
+        print(f"  ! LaTeXML reported problems for {src.name}\n" + r.stdout[-1500:])
+    return dest.exists()
+
+
+def decorate(page, slug, has_pdf):
+    """Add our stylesheet, MathJax (Computer Modern math) and a tiny nav bar."""
+    links = f'<a href="../../">&larr; {esc(SITE_TITLE)}</a>'
+    if has_pdf:
+        links += f'<a href="{esc(slug)}.pdf">PDF</a>'
+    nav = f'<nav class="site-nav">{links}</nav>'
+    head = (
+        '<link rel="stylesheet" href="../../assets/amsart.css">\n'
+        f'<script async src="{MATHJAX_MML}"></script>\n'
+    )
+    page = page.replace("</head>", head + "</head>", 1)
+    page = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + "\n" + nav, page, count=1)
+    return page
+
+
+def metadata(page):
+    title = flatten(re.search(r"<h1[^>]*ltx_title_document[^>]*>(.*?)</h1>", page, re.S).group(1)) \
+        if re.search(r"<h1[^>]*ltx_title_document", page) else "Untitled"
+    authors = [flatten(a) for a in re.findall(r'class="ltx_personname">(.*?)</span>', page, re.S)]
+    m = re.search(r'<div class="ltx_abstract">(.*?)</div>', page, re.S)
+    abstract = ""
+    if m:
+        abstract = clip(flatten(re.sub(r"<h6.*?</h6>", "", m.group(1), flags=re.S)))
+    return title, ", ".join(a for a in authors if a), abstract
+
+
+def pretty_date(iso):
+    d = date.fromisoformat(iso)
+    return f"{d:%B} {d.day}, {d.year}"
+
+
+def article_html(e, lead=False):
+    h = "h2"
+    parts = [f'<article class="{"lead" if lead else "story"}">']
+    parts.append(f'<p class="kicker">{esc(pretty_date(e["date"]))}</p>')
+    parts.append(f'<{h}><a href="posts/{esc(e["slug"])}/">{esc(e["title"])}</a></{h}>')
+    if e["author"]:
+        parts.append(f'<p class="byline">By {esc(e["author"])}</p>')
+    if e["abstract"]:
+        parts.append(f'<p>{esc(e["abstract"])}</p>')
+    links = f'<a href="posts/{esc(e["slug"])}/">Read</a>'
+    if e["pdf"]:
+        links += f' &middot; <a href="posts/{esc(e["slug"])}/{esc(e["slug"])}.pdf">PDF</a>'
+    parts.append(f'<p class="more">{links}</p>')
+    parts.append("</article>")
+    return "\n".join(parts)
+
+
+def write_index(entries):
+    entries.sort(key=lambda e: e["date"], reverse=True)
+    today = date.today()
+    body = []
+    if entries:
+        body.append(article_html(entries[0], lead=True))
+        if len(entries) > 1:
+            body.append('<section class="rest">')
+            body.extend(article_html(e) for e in entries[1:])
+            body.append("</section>")
+    else:
+        body.append("<p>No articles yet.</p>")
+
+    needs_math = any("$" in e["title"] + e["abstract"] for e in entries)
+    math = ""
+    if needs_math:
+        math = (
+            "<script>window.MathJax={tex:{inlineMath:[['$','$']]}};</script>\n"
+            f'<script async src="{MATHJAX_TEX}"></script>\n'
+        )
+    n = len(entries)
+    page = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(SITE_TITLE)}</title>
+<link rel="stylesheet" href="assets/index.css">
+{math}</head>
+<body>
+<header class="masthead">
+<h1>{esc(SITE_TITLE)}</h1>
+<p class="dateline"><span>{esc(TAGLINE)}</span><span>{today:%A}, {today:%B} {today.day}, {today.year}</span><span>{n} article{"s" if n != 1 else ""}</span></p>
+</header>
+<main>
+{chr(10).join(body)}
+</main>
+</body>
+</html>
+"""
+    (OUT / "index.html").write_text(page, encoding="utf-8")
+
+
+def main():
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    OUT.mkdir()
+    shutil.copytree(ASSETS, OUT / "assets")
+    fonts_out = OUT / "assets" / "fonts"
+    fonts_out.mkdir(exist_ok=True)
+    for f in FONTS:
+        if (FONT_DIR / f).exists():
+            shutil.copy(FONT_DIR / f, fonts_out / f)
+        else:
+            print(f"warning: {f} not found in {FONT_DIR}; falling back to system fonts")
+
+    entries, failed = [], False
+    for name, src in find_posts():
+        m = NAME.match(name)
+        if m:
+            iso, slug = m.groups()
+        else:
+            iso, slug = date.today().isoformat(), name
+            print(f"warning: {name} has no YYYY-MM-DD- prefix; using today's date")
+        print(f"building {name}")
+        pdf = build_pdf(src)
+        dest = OUT / "posts" / slug / "index.html"
+        if not build_html(src, dest):
+            print(f"  ! no HTML produced for {name}")
+            failed = True
+            continue
+        if pdf:
+            shutil.copy(pdf, dest.parent / f"{slug}.pdf")
+        page = dest.read_text(encoding="utf-8")
+        title, author, abstract = metadata(page)
+        dest.write_text(decorate(page, slug, bool(pdf)), encoding="utf-8")
+        entries.append(dict(date=iso, slug=slug, title=title, author=author,
+                            abstract=abstract, pdf=bool(pdf)))
+
+    write_index(entries)
+    print(f"done: {len(entries)} post(s) in {OUT}")
+    sys.exit(1 if failed else 0)
+
+
+if __name__ == "__main__":
+    main()
