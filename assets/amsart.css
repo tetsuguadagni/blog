@@ -1,0 +1,86 @@
+/* Loaded after LaTeXML's default CSS. Aims for the look of amsart's PDF output:
+   one narrow justified Computer Modern column, centered small-caps headings. */
+
+@font-face { font-family: "LM Roman"; font-weight: 400; font-style: normal; font-display: swap;
+  src: local("Latin Modern Roman"), url(fonts/lmroman10-regular.otf) format("opentype"); }
+@font-face { font-family: "LM Roman"; font-weight: 400; font-style: italic; font-display: swap;
+  src: local("Latin Modern Roman Italic"), url(fonts/lmroman10-italic.otf) format("opentype"); }
+@font-face { font-family: "LM Roman"; font-weight: 700; font-style: normal; font-display: swap;
+  src: local("Latin Modern Roman Bold"), url(fonts/lmroman10-bold.otf) format("opentype"); }
+@font-face { font-family: "LM Roman"; font-weight: 700; font-style: italic; font-display: swap;
+  src: local("Latin Modern Roman Bold Italic"), url(fonts/lmroman10-bolditalic.otf) format("opentype"); }
+
+:root { color-scheme: light; }
+html, body { background: #fff; color: #000; margin: 0; }
+
+.site-nav {
+  max-width: 34em; margin: 1.5rem auto 0; padding: 0 1.25rem;
+  display: flex; justify-content: space-between;
+  font: 0.9rem "LM Roman", "Latin Modern Roman", "CMU Serif", Georgia, serif;
+  font-variant-caps: small-caps; letter-spacing: 0.04em;
+}
+.site-nav a { color: #000; text-decoration: none; border-bottom: 1px solid #000; }
+
+.ltx_page_main {
+  max-width: 34em; margin: 0 auto; padding: 2rem 1.25rem 6rem;
+  font: 1.15rem/1.42 "LM Roman", "Latin Modern Roman", "CMU Serif", "Computer Modern", Georgia, serif;
+  text-align: justify; hyphens: auto; -webkit-hyphens: auto;
+}
+.ltx_page_content, .ltx_document { max-width: none; }
+.ltx_page_main a { color: inherit; }
+
+/* Title block */
+.ltx_title_document {
+  text-align: center; font-size: 1.25em; font-weight: bold;
+  font-variant-caps: small-caps; letter-spacing: 0.03em; line-height: 1.25; margin: 1.5em 0 1em;
+}
+.ltx_authors, .ltx_dates, .ltx_abstract + .ltx_authors { text-align: center; }
+.ltx_authors { font-variant-caps: small-caps; letter-spacing: 0.04em; margin-bottom: 0.4em; }
+.ltx_dates { font-size: 0.9em; margin-bottom: 1.5em; }
+
+/* Abstract: narrower, smaller, run-in label */
+.ltx_abstract { margin: 1.5em 2.2em; font-size: 0.9em; }
+.ltx_abstract .ltx_title_abstract {
+  display: inline; font-size: 1em; font-weight: normal; font-variant-caps: small-caps;
+}
+.ltx_abstract .ltx_title_abstract::after { content: ". "; }
+.ltx_abstract > .ltx_p { display: inline; text-indent: 0; }
+
+/* Paragraphs: indented, no vertical gap, as in TeX */
+.ltx_para { margin: 0; }
+.ltx_p { margin: 0; text-indent: 1.5em; }
+.ltx_item .ltx_p, .ltx_caption .ltx_p, .ltx_bibblock .ltx_p { text-indent: 0; }
+
+/* Sectioning */
+.ltx_title_section {
+  display: block; text-align: center; font-size: 1em; font-weight: normal;
+  font-variant-caps: small-caps; letter-spacing: 0.04em; margin: 1.9em 0 0.7em;
+}
+.ltx_title_subsection { font-size: 1em; font-weight: bold; margin: 1.4em 0 0.4em; text-align: left; }
+.ltx_title_subsubsection { font-size: 1em; font-weight: normal; font-style: italic; margin: 1.2em 0 0.3em; text-align: left; }
+.ltx_title_paragraph { font-size: 1em; }
+.ltx_title_bibliography, .ltx_title_appendix { text-align: center; font-size: 1em; font-weight: normal;
+  font-variant-caps: small-caps; letter-spacing: 0.04em; margin: 1.9em 0 0.7em; }
+
+/* Theorems, proofs, displays */
+.ltx_theorem, .ltx_proof { margin: 1em 0; }
+.ltx_equation, .ltx_equationgroup { margin: 0.6em 0; }
+.ltx_eqn_table { width: 100%; }
+mjx-container[jax="CHTML"] { font-size: 100% !important; }
+mjx-container[jax="CHTML"][display="true"] { margin: 0 !important; }
+
+/* Figures, lists, bibliography */
+.ltx_figure, .ltx_table { margin: 1.4em 0; text-align: center; }
+.ltx_caption { font-size: 0.9em; margin-top: 0.4em; }
+.ltx_bibliography .ltx_biblist { list-style: none; padding: 0; font-size: 0.9em; }
+.ltx_bibitem { margin: 0.3em 0 0.3em 2.2em; text-indent: -2.2em; text-align: left; }
+.ltx_note_content, .ltx_note_outer { font-size: 0.85em; }
+
+.ltx_page_logo { margin-top: 3em; text-align: center; font-size: 0.7rem; color: #555; }
+.ltx_page_logo a { color: #555; }
+
+@media (max-width: 40em) {
+  .ltx_page_main { font-size: 1.05rem; text-align: left; }
+  .ltx_abstract { margin: 1.2em 0.8em; }
+}
+@media print { .site-nav { display: none; } }
