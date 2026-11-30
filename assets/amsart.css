@@ -75,6 +75,17 @@ mjx-container[jax="CHTML"][display="true"] { margin: 0 !important; }
 .ltx_bibitem { margin: 0.3em 0 0.3em 2.2em; text-indent: -2.2em; text-align: left; }
 .ltx_note_content, .ltx_note_outer { font-size: 0.85em; }
 
+/* End-of-proof mark: open square, flush right like amsart */
+.ltx_proof .ltx_qed {
+  float: right;
+  font-size: 0;          /* hide LaTeXML's filled square */
+  margin-left: 1em;
+}
+.ltx_proof .ltx_qed::after {
+  content: "\25A1";      /* white square */
+  font-size: 1.15rem;
+}
+
 .ltx_page_footer { display: none; }
 
 @media (max-width: 40em) {
