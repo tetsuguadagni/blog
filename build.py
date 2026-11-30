@@ -18,6 +18,7 @@ from pathlib import Path
 
 # ----- edit these -----------------------------------------------------------
 SITE_TITLE = "Some thoughts"
+TAGLINE = ""
 # -----------------------------------------------------------------------------
 
 ROOT = Path(__file__).resolve().parent
