@@ -63,6 +63,7 @@ html, body { background: #fff; color: #000; margin: 0; }
 
 /* Theorems, proofs, displays */
 .ltx_theorem, .ltx_proof { margin: 1em 0; }
+.qed { float: right; margin-left: 1em; }
 .ltx_equation, .ltx_equationgroup { margin: 0.6em 0; }
 .ltx_eqn_table { width: 100%; }
 mjx-container[jax="CHTML"] { font-size: 100% !important; }
@@ -74,17 +75,6 @@ mjx-container[jax="CHTML"][display="true"] { margin: 0 !important; }
 .ltx_bibliography .ltx_biblist { list-style: none; padding: 0; font-size: 0.9em; }
 .ltx_bibitem { margin: 0.3em 0 0.3em 2.2em; text-indent: -2.2em; text-align: left; }
 .ltx_note_content, .ltx_note_outer { font-size: 0.85em; }
-
-/* End-of-proof mark: open square, flush right like amsart */
-.ltx_proof .ltx_qed {
-  float: right;
-  font-size: 0;          /* hide LaTeXML's filled square */
-  margin-left: 1em;
-}
-.ltx_proof .ltx_qed::after {
-  content: "\25A1";      /* white square */
-  font-size: 1.15rem;
-}
 
 .ltx_page_footer { display: none; }
 
