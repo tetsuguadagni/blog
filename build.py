@@ -17,7 +17,7 @@ from datetime import date
 from pathlib import Path
 
 # ----- edit these -----------------------------------------------------------
-SITE_TITLE = "Some thoughts"
+SITE_TITLE = "Wie verschlinge ich einen Wal?"
 TAGLINE = ""
 # -----------------------------------------------------------------------------
 
