@@ -17,8 +17,8 @@ from datetime import date
 from pathlib import Path
 
 # ----- edit these -----------------------------------------------------------
-SITE_TITLE = "The Marginal Notes"
-TAGLINE = "Mathematics, set in type"
+SITE_TITLE = "Wie verschlingt man einen Wal?"
+TAGLINE = ""
 # -----------------------------------------------------------------------------
 
 ROOT = Path(__file__).resolve().parent
