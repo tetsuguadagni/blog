@@ -1,0 +1,50 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{A Sample Post on the Basel Problem}
+\author{Your Name}
+\date{November 30, 2026}
+
+\begin{document}
+
+\begin{abstract}
+This is a sample post. Write ordinary \LaTeX\ with the \texttt{amsart} class,
+drop the file into \texttt{posts/}, and push. The blog renders it as a single long
+page and also offers the PDF.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Euler's celebrated result states that
+\begin{equation}\label{eq:basel}
+  \sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}.
+\end{equation}
+
+\begin{theorem}\label{thm:basel}
+The series in \eqref{eq:basel} converges to $\pi^2/6$.
+\end{theorem}
+
+\begin{proof}
+Consider the product expansion
+\[
+  \frac{\sin \pi x}{\pi x} = \prod_{n\ge 1}\Bigl(1-\frac{x^2}{n^2}\Bigr),
+\]
+and compare the coefficients of $x^2$ on both sides.
+\end{proof}
+
+\section{Remarks}
+
+Theorem~\ref{thm:basel} has many proofs; see \cite{aigner} for several.
+
+\begin{thebibliography}{9}
+\bibitem{aigner} M.~Aigner and G.~M.~Ziegler, \emph{Proofs from THE BOOK}, Springer.
+\end{thebibliography}
+
+\end{document}
