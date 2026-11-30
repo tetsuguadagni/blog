@@ -43,7 +43,6 @@ html, body { background: #fff; color: #000; margin: 0; }
 .ltx_abstract .ltx_title_abstract {
   display: inline; font-size: 1em; font-weight: normal; font-variant-caps: small-caps;
 }
-.ltx_abstract .ltx_title_abstract::after { content: ". "; }
 .ltx_abstract > .ltx_p { display: inline; text-indent: 0; }
 
 /* Paragraphs: indented, no vertical gap, as in TeX */
