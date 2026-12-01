@@ -17,8 +17,8 @@ from datetime import date
 from pathlib import Path
 
 # ----- edit these -----------------------------------------------------------
-SITE_TITLE = "Wie verschlingt man einen Wal?"
-TAGLINE = ""
+SITE_TITLE = "The Marginal Notes"
+TAGLINE = "Mathematics, set in type"
 # -----------------------------------------------------------------------------
 
 ROOT = Path(__file__).resolve().parent
@@ -155,9 +155,17 @@ def metadata(page):
     return title, ", ".join(a for a in authors if a), abstract
 
 
+MONTHS = ["Januar", "Februar", "M\u00e4rz", "April", "Mai", "Juni", "Juli",
+          "August", "September", "Oktober", "November", "Dezember"]
+WEEKDAYS = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"]
+
+
+def de_date(d):
+    return f"{d.day}. {MONTHS[d.month - 1]} {d.year}"
+
+
 def pretty_date(iso):
-    d = date.fromisoformat(iso)
-    return f"{d:%B} {d.day}, {d.year}"
+    return de_date(date.fromisoformat(iso))
 
 
 def article_html(e, lead=False):
@@ -169,7 +177,7 @@ def article_html(e, lead=False):
         parts.append(f'<p class="byline">By {esc(e["author"])}</p>')
     if e["abstract"]:
         parts.append(f'<p>{esc(e["abstract"])}</p>')
-    links = f'<a href="posts/{esc(e["slug"])}/">Read</a>'
+    links = f'<a href="posts/{esc(e["slug"])}/">Lesen</a>'
     if e["pdf"]:
         links += f' &middot; <a href="posts/{esc(e["slug"])}/{esc(e["slug"])}.pdf">PDF</a>'
     parts.append(f'<p class="more">{links}</p>')
@@ -188,7 +196,7 @@ def write_index(entries):
             body.extend(article_html(e) for e in entries[1:])
             body.append("</section>")
     else:
-        body.append("<p>No articles yet.</p>")
+        body.append("<p>Noch keine Artikel.</p>")
 
     needs_math = any("$" in e["title"] + e["abstract"] for e in entries)
     math = ""
@@ -198,8 +206,13 @@ def write_index(entries):
             f'<script async src="{MATHJAX_TEX}"></script>\n'
         )
     n = len(entries)
+    spans = [f"{WEEKDAYS[today.weekday()]}, {de_date(today)}"]
+    if TAGLINE:
+        spans.append(TAGLINE)
+    spans.append(f"{n} Artikel")
+    dateline = "".join(f"<span>{esc(t)}</span>" for t in spans)
     page = f"""<!doctype html>
-<html lang="en">
+<html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -209,7 +222,7 @@ def write_index(entries):
 <body>
 <header class="masthead">
 <h1>{esc(SITE_TITLE)}</h1>
-<p class="dateline"><span>{esc(TAGLINE)}</span><span>{today:%A}, {today:%B} {today.day}, {today.year}</span><span>{n} article{"s" if n != 1 else ""}</span></p>
+<p class="dateline">{dateline}</p>
 </header>
 <main>
 {chr(10).join(body)}
