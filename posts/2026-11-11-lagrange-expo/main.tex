@@ -1,6 +1,6 @@
 \documentclass{amsart}
 
-% \usepackage{tikz}
+\usepackage{tikz}
 
 \usepackage{comment}
 
@@ -167,9 +167,7 @@ It follows from \ref{lem:bijection}, that \(\card{B_x} = \ind{G}{G_x}\). Togethe
 
 We will now use the concept of group actions in combination with the Orbit--Stabiliser Theorem to study the orientation preserving symmetries of the cube. In particular, we want to prove that the group of rotational symmetries \(C\) is isomorphic to the symmetric group in four elements \(S_4\). For this, we will need a set of four elements, on which \(C\) acts transitively.
 
-Let \(C \subseteq SO_3\) be the group of orientation preserving symmetries of the cube, \(D = \{d_1, d_2, d_3, d_4\}\) the set of the cube's four diagonals and \(V\) the set of the cubes vertices. It is clear that \(C\) acts on \(D\), and that the group action is transitive. This induces a homomorphism \(\phi \colon C \to S_4\); specifically, we map a rotation of the cube to the corresponding permutation of its diagonals.
-
-\begin{comment}
+Let \(C \subseteq SO_3\) be the group of orientation preserving symmetries of the cube, \(D = \{d_1, d_2, d_3, d_4\}\) the set of the cube's four diagonals and \(V\) the set of the cubes vertices. It is clear that \(C\) acts on \(D\), and that the group action is transitive. This induces a homomorphism \(\phi \colon C \to S_4\); specifically, we map a rotation of the cube to the corresponding permutation of its diagonals (see Figure \ref{fig:diagonals}).
 
 \begin{figure}[ht]
 \centering
@@ -209,8 +207,6 @@ Let \(C \subseteq SO_3\) be the group of orientation preserving symmetries of th
 \caption{The cube with its four space diagonals \(d_1, \dots, d_4\). Each rotation of the cube permutes these four lines, which defines \(\phi\).}
 \label{fig:diagonals}
 \end{figure}
-
-\end{comment}
 
 To show that \(\phi\) is injective, suppose that \(g \in \ker(\phi)\). We need the following case distinction:
 
