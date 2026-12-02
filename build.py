@@ -149,7 +149,7 @@ FOOTNOTE_JS = """<script>
         var p = document.createElement('p');
         if (c.classList.contains('ltx_role_email')) {
           var l = document.createElement('em');
-          l.textContent = 'Email address: ';
+          l.textContent = 'Email: ';
           p.appendChild(l);
         }
         Array.prototype.slice.call(c.childNodes).forEach(function (n) { p.appendChild(n); });
