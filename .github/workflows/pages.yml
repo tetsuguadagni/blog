@@ -17,19 +17,21 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install TeX Live, LaTeXML and Latin Modern
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
-            texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended \
-            texlive-science texlive-bibtex-extra biber latexmk \
-            latexml fonts-lmodern
+      - name: Install TeX Live, LaTeXML and Latin Modern (cached)
+        uses: awalsh128/cache-apt-pkgs-action@v1
+        with:
+          packages: >-
+            texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended
+            texlive-pictures texlive-science latexmk latexml fonts-lmodern
+          version: 1.0
+          execute_install_scripts: true
 
       - name: Build site
-        run: python3 build.py
+        run: python3 -u build.py
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
