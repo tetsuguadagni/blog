@@ -1,0 +1,282 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% This is a basic LaTeX template to get started.
+% It will be updated throughout Fall 2025.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% The percent symbol % marks a comment, causing LaTeX to ignore
+% everything after it on the same line.
+% (To actually show '%' in a paper, you need to write '\%'.)
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Usually, we start a LaTeX file with the definition of its 'class'.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% LaTeX offers different 'classes of documents' for special
+% use types, such as 'article' for papers and 'beamer' for presentations.
+% The 'amsart' is a document class provided by the AMS similar to
+% 'article' but conforming to the AMS journal style and already
+% automatically loading some 'ams' packages (see below).
+%\documentclass{article}
+\documentclass{amsart}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Next, we add 'packages'.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% 'Packages' are add-ons that extend LaTeX's functionality,
+% providing extra commands, features, and styling options.
+% 'Packages' allow users to incorporate specific content types
+% (like figures or an index), customize document appearance
+% (like page sizes or a watermark), and streamline complex tasks
+% (like including special symbols or links)
+% without needing to redefine everything from scratch.
+
+% Language setting: replace 'english' with 
+% e.g. 'german' or 'ngerman'to change the document language.
+% This allows, for instance, for accents and standards in word breaking.
+\usepackage[english]{babel}
+
+% Use the format / typographical conventions of the AMS
+% (American Mathematical Society) if you want.
+% Some of these are redundant when you use 'amsart' as document class.
+\usepackage{amssymb,amsfonts,amsmath,amscd,amsthm}
+
+\usepackage{enumitem}
+% The following packages allow "vector graphics" directly in LaTeX.
+% TikZ libraries add further specific functionalities,
+% such as special arrow types or options for positioning nodes.
+% 'tikz-cd' helps produce commutative diagrams.
+% 'pgfplots' helps produce 2D/3D function plots.
+% 'tikz-3dplot' helps produce plots using 3D coordinates where
+% the viewer's angle may be adjusted with '\tdplotsetmaincoords'.
+%\usepackage{tikz}
+%\usetikzlibrary{positioning,fit,calc,decorations.pathreplacing}
+%\usetikzlibrary{arrows,decorations.markings,decorations.pathmorphing}
+%\usepackage{tikz-cd}
+%\usepackage{pgfplots}
+%\usepackage{tikz-3dplot}
+%\tdplotsetmaincoords{70}{110}
+
+% Allows clickable links to equations in references, and also to web pages.
+\usepackage{hyperref}
+
+% Packages often allow options such as
+% \usepackage[colorlinks=true, allcolors=blue]{hyperref}
+
+% For easier cross-referencing use package 'cleverref'.
+\usepackage[english,capitalise,nameinlink]{cleveref}
+
+% Warning: Some packages, notably 'hyperref' and 'cleveref',
+% are sensitive to the order in which they are listed.
+% Usually, 'hyperref' and then 'cleveref' should be last.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% We can do some fine-tuning or add our own 'macros'.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Define new environments for theorems and similar structures.
+% The typographical style 'plain' is suitable for formal statements.
+\theoremstyle{plain}
+
+% The [section] parameter indicates that theorems are numbered
+% according to the section they are in (Theorem 2.1 for instance)
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{definition}[theorem]{Definition}
+
+% The * indicates an unnumbered environment.
+\newtheorem*{theorem*}{Theorem}
+
+% The [theorem] parameter before the name of the environment
+% indicates that the numbering of lemmas follows that of theorems:
+% after Theorem 2.3, for instance, the next lemma will be Lemma 2.4
+\newtheorem{lemma}[theorem]{Lemma}
+
+% Similar definitions for propositions and corollaries
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+% The 'remark' style gives environments where the main text is
+% in standard font (instead of italic, as far the 'plain' style).
+\theoremstyle{remark}
+
+% Since there is no indication before or after Remark, the
+% remarks are numbered successively, independently of the
+% numbering of the other items.
+\newtheorem{remark}{Remark}
+
+% Indicate that equations should be numbered within each section
+% so there will be equation (1.1), then (1.2), etc, in Section 1,
+% and (2.1), etc, in Section 2.
+\numberwithin{equation}{section}
+
+% The following command was defined to encircle an entry
+% (and used in the matrix example below).
+\newcommand\circlearound[1]{%
+  \tikz[baseline]\node[draw,shape=circle,anchor=base, thick] {#1} ;}
+
+% Here are some possible macros to shortcut for common math symbols.
+
+\def \ZZ {{\mathbb Z}}
+\def \QQ {{\mathbb Q}}
+\def \RR {{\mathbb R}}
+\def \CC {{\mathbb C}}
+\def \CP {{\mathbb C}{\mathbb P}}
+\def \RP {{\mathbb R}{\mathbb P}}
+
+\def \fg {\mathfrak{g}}
+\def \fgz {\mathfrak{g}_{_\ZZ}}
+
+\def \cL {\mathcal{L}}
+\def \cO {\mathcal{O}}
+\def \cU {\mathcal{U}}
+
+\def \ol {\overline}
+\def \wt {\widetilde}
+\def \mubar {\ol{\mu}}
+
+\def \red {{\operatorname{red}}}
+\def \eff {{\operatorname{eff}}}
+\def \tr {{\operatorname{tr}}}
+\def \proj {{\operatorname{proj}}}
+
+\def \id {\text{id}}
+\def \Lie {\text{Lie}}
+
+\def \del {\partial}
+\def \half {\frac{1}{2}}
+\def \Cinf {C^\infty}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 
+% Above was the 'preamble', now begins the 'body, i.e. the actual document.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+% Give the title
+\title{Derivative of a function at a point}
+
+% Give your name, address and email
+\author{Gennaro Tetsu Guadagni-Ishioka}
+\address{BSc student at the Dep. of Mathematics, ETH Zurich, 8092 Zurich, Switzerland}
+\email{tguadagni@ethz.ch}
+
+% Command to actually typeset the title
+\maketitle
+
+\subsection*{Motivation}
+
+Let \(f\) be the position of a driving car at time \(t\). For two distinct points in time \(t_1\) and \(t_2\), we can easily compute the average velocity by calculating the difference quotient
+\[
+    \frac{f(t_2) - f(t_1)}{t_2 - t_1}.
+\]
+But how do we calculate the velocity of our car at a specific point in time \(t_0\) without taking averages? For this, we need to develop a theory of differentiation, which allows us to compute instantaneous rates of change more generally, by letting the length of the interval \((t_1, t_2)\) go to zero.
+
+\subsection*{Definition}
+
+Let \(I \subseteq \RR\) be an open interval, \(f \colon I \to \RR\) and \(x_0 \in I\). If the limit
+\[
+    f'(x_0) := \lim_{x \to x_0}\frac{f(x) - f(x_0)}{x-x_0} = \lim_{h \to 0}\frac{f(x_0 + h) - f(x_0)}{h}
+\]
+
+exists, we call \(f\) \textbf{differentiable} at \(x_0\), and \(f'(x_0)\) the \textbf{derivative} of \(f\) at \(x_0\).
+
+\subsection*{Remark}
+
+In some literature, the author requires \(f'(x)\) to be finite.
+
+\subsection*{Remark}
+
+The definition is generalisable to any \(D \subseteq \RR\), where \(x_0 \in D\) is an accumulation point.
+
+\subsection*{Explanation}
+
+Given a small non-zero \(h\) and not taking the limit, we end up with the difference quotient above, which is nothing more than the average rate of change over the interval of length \(h\). Taking the limit, we end up with the slope of the tangent line at \(x_0\), which we interpret as the rate of change of \(f\) at \(x_0\).
+
+%\begin{figure}[ht]
+%\centering
+%\begin{tikzpicture}[scale=1.4, >=stealth]
+%  % axes
+%  \draw[->] (-0.2,0) -- (3.7,0) node[right] {$x$};
+%  \draw[->] (0,-0.2) -- (0,3.6) node[above] {$y$};
+%
+%  % graph of f (here f(x) = x^2/4 + 1/2)
+%  \draw[thick, domain=0.2:3.3, smooth, samples=50]
+%    plot (\x, {0.25*\x*\x + 0.5});
+%  \node at (3.5,3.3) {$f$};
+%
+%  % secants through (x_0, f(x_0)) = (1, 0.75), with slopes 1, 0.75, 0.625
+%  \draw[gray, dashed, domain=0.4:3.4] plot (\x, {0.75 + 1.000*(\x-1)});
+%  \draw[gray, dashed, domain=0.4:3.4] plot (\x, {0.75 + 0.750*(\x-1)});
+%  \draw[gray, dashed, domain=0.4:3.4] plot (\x, {0.75 + 0.625*(\x-1)});
+%
+%  % tangent at x_0 (slope 0.5)
+%  \draw[thick, red, domain=0.2:3.4] plot (\x, {0.75 + 0.5*(\x-1)});
+%
+%  % points
+%  \fill (1,0.75) circle (1.2pt);
+%  \fill (1.5,1.0625) circle (1pt);
+%  \fill (2,1.5) circle (1pt);
+%  \fill (3,2.75) circle (1pt);
+%
+%  % x_0 on the axis, with a dotted guide
+%  \draw[dotted] (1,0) -- (1,0.75);
+%  \node[below] at (1,0) {$x_0$};
+%  \node[above left] at (1,0.75) {$(x_0,f(x_0))$};
+%\end{tikzpicture}
+%\caption{Secant lines (dashed) through $(x_0,f(x_0))$ and $(x,f(x))$ for
+%$x=3,\,2,\,1.5$ approach the tangent line (solid) as $x\to x_0$.
+%Their slopes are the difference quotients.}
+%\label{fig:secant}
+%\end{figure}
+
+\subsection*{Examples}
+
+\begin{enumerate}[label=(\roman*)]
+    \item Let \(f \colon \RR \to \RR\), \(x \mapsto x^2\). Then
+    \begin{align*}
+        f'(x_0) = \lim_{h \to 0}\frac{f(x_0 +h) - f(x_0)}{h} &= \lim_{h \to 0}\frac{(x_0 + h)^2 - x_0^2}{h} \\
+        &= \lim_{h \to 0}\frac{2x_0h+h^2}{h} \\
+        &= \lim_{h \to 0} 2x_0 + h\\ 
+        &= 2x_0.
+    \end{align*}
+    We can justify cancelling \(h\), because
+    \[
+        \frac{2x_0h+h^2}{h} = 2x_0 + h
+    \]
+    for all \(h \ne 0\). Hence \(f\) is differentiable on all of \(\RR\), with \(f'(x) = 2x\).
+    
+    \item Let \(f(x) = \left| x \right|\) and \(x_0 = 0\). Then the left-hand limit evaluates to
+    \begin{align*}
+        \lim_{x \to x_0^-}\frac{f(x) - f(x_0)}{x - x_0} &= \lim_{x \to 0^-} \frac{\left| x \right| - \left| 0 \right|}{x - 0} \\
+        &= \lim_{x \to 0^-} \frac{\left| x \right|}{x} \\
+        &= \lim_{x \to 0^-} - \frac{x}{x} \\
+        &= -1
+    \end{align*}
+    since \(x < 0\). However, the right-hand limit is
+    \begin{align*}
+        \lim_{x \to x_0^+}\frac{f(x) - f(x_0)}{x - x_0} &= \lim_{x \to 0^+} \frac{\left| x \right| - \left| 0 \right|}{x - 0} \\
+        &= \lim_{x \to 0^+} \frac{\left| x \right|}{x} \\
+        &= \lim_{x \to 0^+} \frac{x}{x} \\
+        &= 1.
+    \end{align*}
+    Thus, the limit does not exist and \(\left| x \right|\) is not differentiable at \(x_0\).
+\end{enumerate}
+
+%\begin{figure}[ht]
+%\centering
+%\begin{tikzpicture}
+%  % axes
+%  \draw[->] (-2.7,0) -- (2.9,0) node[right] {$x$};
+%  \draw[->] (0,-0.4) -- (0,2.9) node[above] {$y$};
+%  % graph of |x|
+%  \draw[thick] (-2.5,2.5) -- (0,0) -- (2.5,2.5);
+%  \node[right] at (2.5,2.5) {$f$};
+%  % point at the origin
+%  \fill (0,0) circle (1.5pt);
+%  \node[below left] at (0,0) {$0$};
+%\end{tikzpicture}
+%\caption{Graph of \(f(x)=|x|\). The slope is \(-1\) to the left of \(0\) and \(1\) to the right, so there is no well-defined tangent line at the origin.}
+%\label{fig:abs}
+%\end{figure}
+
+\end{document}
