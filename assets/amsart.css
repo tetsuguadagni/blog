@@ -89,6 +89,9 @@ mjx-container[jax="CHTML"][display="true"] { margin: 0 !important; }
 .addresses .addr { margin-bottom: 0.8em; }
 .addresses p { margin: 0 0 0.2em; text-indent: 0; }
 
+/* Hide LaTeXML's "Cited by: ..." line under each reference */
+.ltx_bib_cited { display: none; }
+
 @media (max-width: 40em) {
   .ltx_page_main { font-size: 1.05rem; text-align: left; }
   .ltx_abstract { margin: 1.2em 0.8em; }
