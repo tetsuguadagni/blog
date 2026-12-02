@@ -84,6 +84,11 @@ mjx-container[jax="CHTML"][display="true"] { margin: 0 !important; }
 .footnotes .fn { margin: 0 0 0.4em; font-size: 0.85em; line-height: 1.35; text-align: left; text-indent: 0; }
 .footnotes .fnnum { font-size: 0.75em; vertical-align: super; margin-right: 0.3em; }
 
+/* Author addresses, collected at the end of the article */
+.addresses { margin-top: 2.5em; font-size: 0.85em; line-height: 1.35; text-align: left; }
+.addresses .addr { margin-bottom: 0.8em; }
+.addresses p { margin: 0 0 0.2em; text-indent: 0; }
+
 @media (max-width: 40em) {
   .ltx_page_main { font-size: 1.05rem; text-align: left; }
   .ltx_abstract { margin: 1.2em 0.8em; }
