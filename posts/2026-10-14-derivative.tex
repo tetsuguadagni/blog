@@ -1,90 +1,13 @@
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% This is a basic LaTeX template to get started.
-% It will be updated throughout Fall 2025.
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-% The percent symbol % marks a comment, causing LaTeX to ignore
-% everything after it on the same line.
-% (To actually show '%' in a paper, you need to write '\%'.)
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Usually, we start a LaTeX file with the definition of its 'class'.
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-% LaTeX offers different 'classes of documents' for special
-% use types, such as 'article' for papers and 'beamer' for presentations.
-% The 'amsart' is a document class provided by the AMS similar to
-% 'article' but conforming to the AMS journal style and already
-% automatically loading some 'ams' packages (see below).
-%\documentclass{article}
 \documentclass{amsart}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Next, we add 'packages'.
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-% 'Packages' are add-ons that extend LaTeX's functionality,
-% providing extra commands, features, and styling options.
-% 'Packages' allow users to incorporate specific content types
-% (like figures or an index), customize document appearance
-% (like page sizes or a watermark), and streamline complex tasks
-% (like including special symbols or links)
-% without needing to redefine everything from scratch.
-
-% Language setting: replace 'english' with 
-% e.g. 'german' or 'ngerman'to change the document language.
-% This allows, for instance, for accents and standards in word breaking.
-\usepackage[english]{babel}
-
-% Use the format / typographical conventions of the AMS
-% (American Mathematical Society) if you want.
-% Some of these are redundant when you use 'amsart' as document class.
-\usepackage{amssymb,amsfonts,amsmath,amscd,amsthm}
-
 \usepackage{enumitem}
-% The following packages allow "vector graphics" directly in LaTeX.
-% TikZ libraries add further specific functionalities,
-% such as special arrow types or options for positioning nodes.
-% 'tikz-cd' helps produce commutative diagrams.
-% 'pgfplots' helps produce 2D/3D function plots.
-% 'tikz-3dplot' helps produce plots using 3D coordinates where
-% the viewer's angle may be adjusted with '\tdplotsetmaincoords'.
-%\usepackage{tikz}
-%\usetikzlibrary{positioning,fit,calc,decorations.pathreplacing}
-%\usetikzlibrary{arrows,decorations.markings,decorations.pathmorphing}
-%\usepackage{tikz-cd}
-%\usepackage{pgfplots}
-%\usepackage{tikz-3dplot}
-%\tdplotsetmaincoords{70}{110}
 
-% Allows clickable links to equations in references, and also to web pages.
-\usepackage{hyperref}
-
-% Packages often allow options such as
-% \usepackage[colorlinks=true, allcolors=blue]{hyperref}
-
-% For easier cross-referencing use package 'cleverref'.
-\usepackage[english,capitalise,nameinlink]{cleveref}
-
-% Warning: Some packages, notably 'hyperref' and 'cleveref',
-% are sensitive to the order in which they are listed.
-% Usually, 'hyperref' and then 'cleveref' should be last.
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% We can do some fine-tuning or add our own 'macros'.
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-% Define new environments for theorems and similar structures.
-% The typographical style 'plain' is suitable for formal statements.
 \theoremstyle{plain}
 
 % The [section] parameter indicates that theorems are numbered
 % according to the section they are in (Theorem 2.1 for instance)
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{definition}[theorem]{Definition}
-
-% The * indicates an unnumbered environment.
-\newtheorem*{theorem*}{Theorem}
 
 % The [theorem] parameter before the name of the environment
 % indicates that the numbering of lemmas follows that of theorems:
