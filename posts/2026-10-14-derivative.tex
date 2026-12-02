@@ -1,0 +1,149 @@
+\documentclass{amsart}
+
+\usepackage{enumitem}
+\usepackage{tikz}
+
+\usepackage{hyperref}
+
+\theoremstyle{plain}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{definition}[theorem]{Definition}
+
+\newtheorem{lemma}[theorem]{Lemma}
+
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\def \RR {{\mathbb R}}
+
+\begin{document}
+
+\title{Derivative of a function at a point}
+
+\author{Gennaro Tetsu Guadagni-Ishioka}
+\address{BSc student at the Dep. of Mathematics, ETH Zurich, 8092 Zurich, Switzerland}
+\email{tguadagni@ethz.ch}
+
+\maketitle
+
+\subsection*{Motivation}
+
+Let \(f\) be the position of a driving car at time \(t\). For two distinct points in time \(t_1\) and \(t_2\), we can easily compute the average velocity by calculating the difference quotient
+\[
+    \frac{f(t_2) - f(t_1)}{t_2 - t_1}.
+\]
+But how do we calculate the velocity of our car at a specific point in time \(t_0\) without taking averages? For this, we need to develop a theory of differentiation, which allows us to compute instantaneous rates of change more generally, by letting the length of the interval \((t_1, t_2)\) go to zero.
+
+\subsection*{Definition}
+
+Let \(I \subseteq \RR\) be an open interval, \(f \colon I \to \RR\) and \(x_0 \in I\). If the limit
+\[
+    f'(x_0) := \lim_{x \to x_0}\frac{f(x) - f(x_0)}{x-x_0} = \lim_{h \to 0}\frac{f(x_0 + h) - f(x_0)}{h}
+\]
+
+exists, we call \(f\) \textbf{differentiable} at \(x_0\), and \(f'(x_0)\) the \textbf{derivative} of \(f\) at \(x_0\).
+
+\subsection*{Remark}
+
+In some literature, the author requires \(f'(x)\) to be finite.
+
+\subsection*{Remark}
+
+The definition is generalisable to any \(D \subseteq \RR\), where \(x_0 \in D\) is an accumulation point.
+
+\subsection*{Explanation}
+
+Given a small non-zero \(h\) and not taking the limit, we end up with the difference quotient above, which is nothing more than the average rate of change over the interval of length \(h\). Taking the limit, we end up with the slope of the tangent line at \(x_0\), which we interpret as the rate of change of \(f\) at \(x_0\) (see Figure~\ref{fig:secant}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.4, >=stealth]
+  % axes
+  \draw[->] (-0.2,0) -- (3.7,0) node[right] {$x$};
+  \draw[->] (0,-0.2) -- (0,3.6) node[above] {$y$};
+
+  % graph of f (here f(x) = x^2/4 + 1/2)
+  \draw[thick, domain=0.2:3.3, smooth, samples=50]
+    plot (\x, {0.25*\x*\x + 0.5});
+  \node at (3.5,3.3) {$f$};
+
+  % secants through (x_0, f(x_0)) = (1, 0.75), with slopes 1, 0.75, 0.625
+  \draw[gray, dashed, domain=0.4:3.4] plot (\x, {0.75 + 1.000*(\x-1)});
+  \draw[gray, dashed, domain=0.4:3.4] plot (\x, {0.75 + 0.750*(\x-1)});
+  \draw[gray, dashed, domain=0.4:3.4] plot (\x, {0.75 + 0.625*(\x-1)});
+
+  % tangent at x_0 (slope 0.5)
+  \draw[thick, red, domain=0.2:3.4] plot (\x, {0.75 + 0.5*(\x-1)});
+
+  % points
+  \fill (1,0.75) circle (1.2pt);
+  \fill (1.5,1.0625) circle (1pt);
+  \fill (2,1.5) circle (1pt);
+  \fill (3,2.75) circle (1pt);
+
+  % x_0 on the axis, with a dotted guide
+  \draw[dotted] (1,0) -- (1,0.75);
+  \node[below] at (1,0) {$x_0$};
+  \node[above left] at (1,0.75) {$(x_0,f(x_0))$};
+\end{tikzpicture}
+\caption{Secant lines (dashed) through $(x_0,f(x_0))$ and $(x,f(x))$ for
+$x=3,\,2,\,1.5$ approach the tangent line (solid) as $x\to x_0$.
+Their slopes are the difference quotients.}
+\label{fig:secant}
+\end{figure}
+
+\subsection*{Examples}
+
+\begin{enumerate}[label=(\roman*)]
+    \item Let \(f \colon \RR \to \RR\), \(x \mapsto x^2\). Then
+    \begin{align*}
+        f'(x_0) = \lim_{h \to 0}\frac{f(x_0 +h) - f(x_0)}{h} &= \lim_{h \to 0}\frac{(x_0 + h)^2 - x_0^2}{h} \\
+        &= \lim_{h \to 0}\frac{2x_0h+h^2}{h} \\
+        &= \lim_{h \to 0} 2x_0 + h\\ 
+        &= 2x_0.
+    \end{align*}
+    We can justify cancelling \(h\), because
+    \[
+        \frac{2x_0h+h^2}{h} = 2x_0 + h
+    \]
+    for all \(h \ne 0\). Hence \(f\) is differentiable on all of \(\RR\), with \(f'(x) = 2x\).
+    
+    \item Let \(f(x) = \left| x \right|\) and \(x_0 = 0\). Then the left-hand limit evaluates to
+    \begin{align*}
+        \lim_{x \to x_0^-}\frac{f(x) - f(x_0)}{x - x_0} &= \lim_{x \to 0^-} \frac{\left| x \right| - \left| 0 \right|}{x - 0} \\
+        &= \lim_{x \to 0^-} \frac{\left| x \right|}{x} \\
+        &= \lim_{x \to 0^-} - \frac{x}{x} \\
+        &= -1
+    \end{align*}
+    since \(x < 0\). However, the right-hand limit is
+    \begin{align*}
+        \lim_{x \to x_0^+}\frac{f(x) - f(x_0)}{x - x_0} &= \lim_{x \to 0^+} \frac{\left| x \right| - \left| 0 \right|}{x - 0} \\
+        &= \lim_{x \to 0^+} \frac{\left| x \right|}{x} \\
+        &= \lim_{x \to 0^+} \frac{x}{x} \\
+        &= 1.
+    \end{align*}
+    Thus, the limit does not exist and \(\left| x \right|\) is not differentiable at \(x_0\); see Figure~\ref{fig:abs} for a geometric picture.
+\end{enumerate}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+  % axes
+  \draw[->] (-2.7,0) -- (2.9,0) node[right] {$x$};
+  \draw[->] (0,-0.4) -- (0,2.9) node[above] {$y$};
+  % graph of |x|
+  \draw[thick] (-2.5,2.5) -- (0,0) -- (2.5,2.5);
+  \node[right] at (2.5,2.5) {$f$};
+  % point at the origin
+  \fill (0,0) circle (1.5pt);
+  \node[below left] at (0,0) {$0$};
+\end{tikzpicture}
+\caption{Graph of \(f(x)=|x|\). The slope is \(-1\) to the left of \(0\) and \(1\) to the right, so there is no well-defined tangent line at the origin.}
+\label{fig:abs}
+\end{figure}
+
+\end{document}
