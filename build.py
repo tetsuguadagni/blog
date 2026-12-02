@@ -17,8 +17,8 @@ from datetime import date
 from pathlib import Path
 
 # ----- edit these -----------------------------------------------------------
-SITE_TITLE = "The Marginal Notes"
-TAGLINE = "Mathematics, set in type"
+SITE_TITLE = "Wie verschlinge ich einen Wal?"
+TAGLINE = ""
 # -----------------------------------------------------------------------------
 
 ROOT = Path(__file__).resolve().parent
@@ -244,7 +244,7 @@ def article_html(e, lead=False):
     parts.append(f'<p class="kicker">{esc(pretty_date(e["date"]))}</p>')
     parts.append(f'<{h}><a href="posts/{esc(e["slug"])}/">{esc(e["title"])}</a></{h}>')
     if e["author"]:
-        parts.append(f'<p class="byline">By {esc(e["author"])}</p>')
+        parts.append(f'<p class="byline">Von {esc(e["author"])}</p>')
     if e["abstract"]:
         parts.append(f'<p>{esc(e["abstract"])}</p>')
     links = f'<a href="posts/{esc(e["slug"])}/">Lesen</a>'
