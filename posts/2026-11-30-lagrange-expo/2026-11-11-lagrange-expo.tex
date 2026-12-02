@@ -1,0 +1,250 @@
+\documentclass{amsart}
+
+\usepackage{amssymb,amsfonts,amsmath,amsthm}
+%\usepackage{tikz}
+
+\usepackage{comment}
+
+\usepackage{hyperref}
+
+\setlength{\emergencystretch}{2em}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem*{theorem*}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\ind}[2]{\left[ #1{:}#2 \right]}
+\newcommand{\card}[1]{\left| #1 \right|}
+
+\begin{document}
+
+\title{Lagrange's Theorem: History, Proof and an Application}
+
+\author{Gennaro Tetsu Guadagni-Ishioka}
+\address{BSc student at the Dep. of Mathematics, ETH Zurich, 8092 Zurich, Switzerland}
+\email{tguadagni@ethz.ch}
+
+\begin{abstract}
+In this article we will go through the history of the famous group theoretical result named after Lagrange, prove it ourselves, and apply it to show that the group of orientation preserving symmetries of the cube is isomorphic to the symmetric group on four elements.
+\end{abstract}
+
+\maketitle
+
+%============================================================
+
+\section{Introduction and historical context}
+
+For those studying the properties of finite groups and their subgroups, one of the first structural constraints they encounter is that the order of any subgroup must divide the group order. From this simple statement, known as \emph{Lagrange's Theorem}, a lot of structure is imposed on many other groups: it forces groups of prime order to be cyclic, forms the basis of the \emph{Orbit--Stabiliser Theorem}, which we will discuss later in this article, and much more.
+
+\begin{theorem}[Lagrange]\label{thm:lagrange}
+Let \(G\) be a finite group, and \(H\) a subgroup of \(G\). Then \(\card{H}\) divides \(\card{G}\).
+\end{theorem}
+
+Although the statement and its proof look simple to a modern reader, the history of the result is surprisingly tangled.\footnote{The historical material in this section is drawn from \cite{Roth2001history}.} Indeed, only an early version of what we now know as Lagrange's Theorem was actually stated by Lagrange, notably even before the notion of an abstract group was developed. In his 1771 work \cite{lagrange1770reflexions}, he investigated polynomial equations of degree five and higher and found that if one permutes the variables of a rational function in \(n\) variables in all \(n!\) different ways, the number of distinct values it takes will always be a divisor of \(n!\). Thus, Lagrange's original result might be regarded as a special case of the theorem that will eventually bear his name; indeed, it is exactly the \emph{Orbit--Stabiliser Theorem} for \(G=S_n\)
+
+A few decades later, through the work of Cauchy in 1815 \cite{cauchy1905nombre}, a layer of abstraction was added as he was not primarily concerned with solving equations. Rather, he studied permutations as objects in their own right. In 1832, Galois suggestively included the equation
+\[
+G = H + HS + HS' + \ldots
+\]
+in his famous letter written the night before his death \cite{galois1897lettre}, referring to the coset decomposition of a group.
+
+The first proof that the order of any subgroup of an arbitrary permutation group divides the order of the group is due to Jordan \cite{jordan1961nombre}.
+
+%============================================================
+
+\section{Background}
+
+Recall the following definitions:
+
+\begin{definition}
+Let \(H\) be a subgroup of \(G\). A left coset of \(H\) is a subset of the form
+\[
+aH = \left\{ ah \mid h \in H \right\}
+\]
+for some \(a \in G\). We write \(G/H\) for the set of all left cosets in \(G\).
+\end{definition}
+
+\begin{definition}
+The index of a subgroup \(H \le G\) is the number of left cosets of \(H\) in \(G\). We write \(\ind{G}{H}\) for the index; note that \(\ind{G}{H}\) can be infinite.
+\end{definition}
+
+%============================================================
+
+\section{The theorem and its proof}
+
+To prove \ref{thm:lagrange}, we only need two short lemmas:
+
+\begin{lemma}\label{lem:partition}
+The left cosets of \(H\) partition \(G\).
+\end{lemma}
+\begin{proof}
+Since \(H\) is a subgroup, it contains \(1\) and is closed under products and inverses. Thus, the relation \(a \sim b\) if \(b \in aH\) defines an equivalence relation on \(G\).
+\end{proof}
+
+\begin{lemma}\label{lem:size}
+Every left coset \(aH\) has exactly \(\card{H}\) elements.
+\end{lemma}
+\begin{proof}
+The map \(h \mapsto ah\) is a bijection between \(H\) and \(aH\) with inverse \(x \mapsto a^{-1}x\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:lagrange}]
+It follows from \ref{lem:partition} and \ref{lem:size} that \(G\) can be written as a disjoint union of \(\ind{G}{H}\) cosets, each with \(\card{H}\) elements.
+\end{proof}
+
+\begin{corollary}\label{cor:formula}
+For any subgroup \(H \le G\), it holds that \(\card{G} = \card{H} \ind{G}{H}\).
+\end{corollary}
+
+%============================================================
+
+\section{An application}
+
+An important consequence of Lagrange's Theorem is the \emph{Orbit--Stabiliser Theorem}, which extends Lagrange's Theorem in a way that makes it possible to study more general sets through the lens of group theory. We will then use it to analyse the orientation preserving symmetries of the cube. To do this, recall the following definitions:
+
+\begin{definition}
+Let \(G\) be a group and \(X\) be a set. A group action is a map
+\[
+\rho \colon G \times X \rightarrow X, \quad (g,x) \mapsto gx
+\]
+that satisfies
+\begin{enumerate}
+    \item \(1x = x\) for all \(x \in X\), where \(1\) is the neutral element in \(G\).
+    \item \( (gg')x = g(g'x)\) for all \(g, g' \in G\) and \(x \in X\).
+\end{enumerate}
+We say that \(G\) acts on \(X\).
+\end{definition}
+
+\begin{definition}
+Let \(G\) be a group that acts on \(X\). For an element \(x \in X\), the orbit of \(x\) is the set
+\[
+B_x = \{{y \in X \mid y = gx \textnormal{ for a } g \in G}\}.
+\]
+We say that \(G\) acts transitively on \(X\), if \(B_x = X\).
+\end{definition}
+
+\begin{definition}
+Let \(G\) be a group that acts on \(X\). For an element \(x \in X\), the stabiliser of \(x\) is the set
+\[
+G_x = \{g \in G \mid gx = x\}.
+\]
+\end{definition}
+
+Note that \(G_x\) is a subgroup of \(G\), since it contains \(1\) and is closed under products and inverses. We now want to prove the following result:
+
+\begin{theorem}[Orbit--Stabiliser]\label{thm:OST}
+Let a finite group \(G\) act on \(X\). For every element \(x \in X\) it holds that
+\[
+\card{G} = \card{G_x} \card{B_x}.
+\]
+Moreover, we have that \(\card{B_x} = \ind{G}{G_x}\).
+\end{theorem}
+
+We first prove that the orbit is in bijection with the set of cosets of the stabiliser.
+
+\begin{lemma}\label{lem:bijection}
+Let \(G\) act on \(X\) and let \(x \in X\). Then
+\[
+\phi \colon G/G_x \to B_x, \quad aG_x \mapsto ax
+\]
+is a well-defined bijection.
+\end{lemma}
+\begin{proof}
+Since \(aG_x = bG_x\) if and only if \(b = ah\) for a suitable \(h \in G_x\), it holds that \(bx = ahx = ax\) by the definition of \(G_x\); hence, \(\phi\) is well defined.
+
+Furthermore, \(\phi\) is surjective, because \(B_x\) consists precisely of the elements \(gx = \phi(gG_x)\) for all \(g \in G\). \(\phi\) is also injective, because if \(ax = bx\), then \(x = a^{-1}bx\), which implies that \(a^{-1}b = k \in G_x\). Thus, \(b = ak\) and \(aG_x = bG_x\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:OST}]
+It follows from \ref{lem:bijection}, that \(\card{B_x} = \ind{G}{G_x}\). Together with \ref{cor:formula}, we obtain the result.
+\end{proof}
+
+We will now use the concept of group actions in combination with the Orbit--Stabiliser Theorem to study the orientation preserving symmetries of the cube. In particular, we want to prove that the group of rotational symmetries \(C\) is isomorphic to the symmetric group in four elements \(S_4\). For this, we will need a set of four elements, on which \(C\) acts transitively.
+
+Let \(C \subseteq SO_3\) be the group of orientation preserving symmetries of the cube, \(D = \{d_1, d_2, d_3, d_4\}\) the set of the cube's four diagonals and \(V\) the set of the cubes vertices. It is clear that \(C\) acts on \(D\), and that the group action is transitive. This induces a homomorphism \(\phi \colon C \to S_4\); specifically, we map a rotation of the cube to the corresponding permutation of its diagonals.
+
+\begin{comment}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.3, line cap=round]
+  % vertices (oblique projection)
+  \coordinate (A) at (0,0);     % front bottom left
+  \coordinate (B) at (2,0);     % front bottom right
+  \coordinate (C) at (2,2);     % front top right
+  \coordinate (D) at (0,2);     % front top left
+  \coordinate (A') at (1,0.8);  % back bottom left
+  \coordinate (B') at (3,0.8);  % back bottom right
+  \coordinate (C') at (3,2.8);  % back top right
+  \coordinate (D') at (1,2.8);  % back top left
+
+  % hidden edges
+  \draw[dashed, gray] (A') -- (B');
+  \draw[dashed, gray] (A') -- (D');
+  \draw[dashed, gray] (A) -- (A');
+
+  % visible edges
+  \draw (A) -- (B) -- (C) -- (D) -- cycle;
+  \draw (D) -- (D') -- (C') -- (C);
+  \draw (B) -- (B') -- (C');
+
+  % the four space diagonals (each joins opposite vertices)
+  \draw[thick, red]            (A) -- (C');
+  \draw[thick, blue]           (B) -- (D');
+  \draw[thick, green!60!black] (C) -- (A');
+  \draw[thick, orange]         (D) -- (B');
+
+  % labels
+  \node[red,            below left]  at (A) {\(d_1\)};
+  \node[blue,           below right] at (B) {\(d_2\)};
+  \node[green!60!black, above right] at (C) {\(d_3\)};
+  \node[orange,         above left]  at (D) {\(d_4\)};
+\end{tikzpicture}
+\caption{The cube with its four space diagonals \(d_1, \dots, d_4\). Each rotation of the cube permutes these four lines, which defines \(\phi\).}
+\label{fig:diagonals}
+\end{figure}
+
+\end{comment}
+
+To show that \(\phi\) is injective, suppose that \(g \in \ker(\phi)\). We need the following case distinction:
+
+\begin{itemize}
+    \item If there exists a \(v \in V\) such that \(gv = v\), then \(g\) rotates the cube about the diagonal through \(v\). The vertices not on the diagonal are permuted cyclically with order 3, so since \(g \in \ker(\phi)\), it follows that \(g = 1\).
+    \item If \(gv \ne v\) for all \(v \in V\), then the only possibility is \(g = -1 \not \in SO_3\), which is impossible since \(C \subseteq SO_3\).
+\end{itemize}
+
+Note that \(C\) permutes the vertices of the cube, thus it embeds naturally into \(S_8\) and therefore has to be finite. Thus, we can now apply our previous results:
+
+\begin{lemma}
+\(C\) has exactly \(24\) elements.
+\end{lemma}
+\begin{proof}
+Let \(C\) act on \(V\), and let \(v \in V\) be a vertex. The stabiliser \(C_v\) consists of the three rotations of angles \( 2 \pi k / 3\) along the diagonal through \(v\) for \(k \in \{0,1,2\}\). Since \(C\) operates transitively on \(V\), we have \(\card{B_v} = 8\). Thus, by \ref{thm:OST}, we obtain
+\[
+\card{C} = \card{C_v} \card{B_v} = 3 \cdot 8 = 24.
+\]
+\end{proof}
+
+Because \(\card{S_4}\) is also \(24\), together with the injectivity of \(\phi\), it follows that \(C \cong S_4\).
+
+\begin{remark}
+This section has been inspired by Artin's efforts in classifying the Icosahedron group in \cite{artin1993algebra}. For particularly interested readers, this is a similar application of the discussed theorems and may be of interest.
+\end{remark}
+
+%============================================================
+
+\section{Conclusion}
+
+We have seen that Lagrange's Theorem is a simple consequence from the observation that the cosets of a subgroup partition a group. Its natural generalisation, the Orbit--Stabiliser Theorem, provided us with a counting tool that allowed us to count the rotations of a cube and, together with the concept of group actions, identify \(C\) with \(S_4\).
+
+\bibliographystyle{amsplain}
+\bibliography{myrefs}
+
+\end{document}
